@@ -1,1 +1,118 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STUDIO AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090910;color:white;font-family:Arial,sans-serif}
+header{padding:20px;border-bottom:1px solid #30283e;display:flex;justify-content:space-between}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+.status{color:#65e6a0;font-size:12px}
+main{max-width:750px;margin:auto;padding:22px}
+h1{font-size:38px;margin-top:65px}
+h1 span{color:#a78bfa}
+.sub{color:#aaa;line-height:1.6}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0}
+.tool{background:#171522;border:1px solid #39304c;border-radius:13px;padding:17px;color:white;cursor:pointer}
+.tool:hover{border-color:#a78bfa}
+.tool b{display:block;margin-bottom:8px}
+select,textarea{width:100%;padding:14px;background:#171522;color:white;border:1px solid #49405e;border-radius:12px;font-size:15px;margin-bottom:12px}
+textarea{height:110px;resize:vertical}
+button{background:#8b5cf6;color:white;border:0;border-radius:10px;padding:14px 20px;font-weight:bold;cursor:pointer}
+.send{width:100%}
+.messages{display:flex;flex-direction:column;gap:12px;margin:20px 0}
+.message{background:#171522;padding:16px;border-radius:12px;line-height:1.6;overflow-wrap:anywhere}
+.user{background:#302342}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#08080d;padding:12px;border-radius:9px;color:#c4b5fd}
+small{color:#8c859e}
+@media(max-width:400px){h1{font-size:31px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ STUDIO AI</div>
+<div class="status">● ONLINE</div>
+</header>
+<main>
+<h1>Build something <span>legendary.</span></h1>
+<p class="sub">Your personal Roblox game development assistant. Turn your ideas into games.</p>
+
+<div class="tools">
+<button class="tool" onclick="choose('Script Generator')">⌨️<b>Script Generator</b><small>Create Luau scripts</small></button>
+<button class="tool" onclick="choose('Game Creator')">🎮<b>Game Creator</b><small>Design complete games</small></button>
+<button class="tool" onclick="choose('Bug Fixer')">🐛<b>Bug Fixer</b><small>Find script problems</small></button>
+<button class="tool" onclick="choose('UI Creator')">🎨<b>UI Creator</b><small>Design game interfaces</small></button>
+</div>
+
+<select id="mode">
+<option>Chat</option>
+<option>Script Generator</option>
+<option>Game Creator</option>
+<option>Bug Fixer</option>
+<option>UI Creator</option>
+</select>
+
+<div id="messages" class="messages"></div>
+
+<textarea id="prompt" placeholder="Tell STUDIO what you want to create..."></textarea>
+<button class="send" onclick="send()">Generate ↗</button>
+<p><small>STUDIO AI • Roblox development workspace</small></p>
+</main>
+
+<script>
+function choose(mode){
+document.getElementById('mode').value=mode;
+document.getElementById('prompt').focus();
+}
+
+function send(){
+const input=document.getElementById('prompt');
+const prompt=input.value.trim();
+const mode=document.getElementById('mode').value;
+if(!prompt)return;
+
+const messages=document.getElementById('messages');
+const user=document.createElement('div');
+user.className='message user';
+user.textContent='You: '+prompt;
+messages.appendChild(user);
+
+const answer=document.createElement('div');
+answer.className='message';
+const heading=document.createElement('b');
+heading.textContent='✦ STUDIO AI';
+answer.appendChild(heading);
+
+const text=document.createElement('p');
+
+if(mode==='Script Generator'){
+text.textContent='Here is a starter Roblox script for: '+prompt;
+const code=document.createElement('pre');
+code.textContent='-- STUDIO AI\n-- Place inside ServerScriptService\n\nlocal Players = game:GetService("Players")\n\nPlayers.PlayerAdded:Connect(function(player)\n    print(player.Name .. " joined!")\nend)\n\n-- Build your requested feature here.';
+answer.appendChild(text);
+answer.appendChild(code);
+const copy=document.createElement('button');
+copy.textContent='Copy script';
+copy.onclick=()=>navigator.clipboard.writeText(code.textContent).then(()=>copy.textContent='Copied!');
+answer.appendChild(copy);
+}else if(mode==='Game Creator'){
+text.textContent='GAME PLAN\n\nIdea: '+prompt+'\n\n1. Core gameplay\n2. Maps and environment\n3. Player progression\n4. Rewards\n5. User interface\n6. Testing\n\nWe can develop each system individually.';
+}else if(mode==='Bug Fixer'){
+text.textContent='BUG FIXER\n\nPlease provide your Roblox script and the exact error from the Output window. Your problem: '+prompt;
+}else if(mode==='UI Creator'){
+text.textContent='UI DESIGNER\n\nLet's design: '+prompt+'\n\nWe'll plan the ScreenGui, frames, buttons and interactions.';
+}else{
+text.textContent='Welcome to STUDIO AI! You asked: '+prompt+'\n\nChoose a development tool above to get started.';
+}
+answer.appendChild(text);
+messages.appendChild(answer);
+input.value='';
+answer.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
