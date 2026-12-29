@@ -1,1 +1,226 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDIO AI</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #090910;
+  color: white;
+}
+header {
+  padding: 22px;
+  background: #151321;
+  border-bottom: 1px solid #39304c;
+  font-size: 25px;
+  font-weight: bold;
+  color: #a78bfa;
+}
+main {
+  max-width: 750px;
+  margin: auto;
+  padding: 25px;
+}
+h1 {
+  font-size: 38px;
+}
+h1 span {
+  color: #a78bfa;
+}
+p {
+  color: #aaa;
+  line-height: 1.6;
+}
+.tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 25px 0;
+}
+.tool {
+  background: #191725;
+  border: 1px solid #39304c;
+  color: white;
+  padding: 18px;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.tool:hover {
+  border-color: #a78bfa;
+}
+select, textarea {
+  width: 100%;
+  background: #191725;
+  color: white;
+  border: 1px solid #39304c;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+textarea {
+  height: 120px;
+}
+button.generate {
+  width: 100%;
+  background: #8055df;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.message {
+  background: #191725;
+  border: 1px solid #39304c;
+  border-radius: 12px;
+  padding: 17px;
+  margin-top: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+pre {
+  white-space: pre-wrap;
+  background: #08080d;
+  padding: 14px;
+  color: #c4b5fd;
+  overflow-wrap: anywhere;
+}
+@media(max-width:450px) {
+  main { padding: 16px; }
+  h1 { font-size: 31px; }
+}
+</style>
+</head>
+<body>
+
+<header>✦ STUDIO AI</header>
+
+<main>
+<h1>Build something <span>legendary.</span></h1>
+
+<p>Your personal Roblox game development assistant. Turn your ideas into games.</p>
+
+<div class="tools">
+<button class="tool" onclick="choose('Script Generator')">⌨️ Script Generator</button>
+<button class="tool" onclick="choose('Game Creator')">🎮 Game Creator</button>
+<button class="tool" onclick="choose('Bug Fixer')">🐛 Bug Fixer</button>
+<button class="tool" onclick="choose('UI Creator')">🎨 UI Creator</button>
+</div>
+
+<select id="mode">
+<option>Chat</option>
+<option>Script Generator</option>
+<option>Game Creator</option>
+<option>Bug Fixer</option>
+<option>UI Creator</option>
+</select>
+
+<textarea id="prompt" placeholder="Tell STUDIO what you want to create..."></textarea>
+
+<button class="generate" onclick="send()">Generate ↗</button>
+
+<div id="messages"></div>
+</main>
+
+<script>
+function choose(mode) {
+  document.getElementById("mode").value = mode;
+}
+
+function send() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const mode = document.getElementById("mode").value;
+  const messages = document.getElementById("messages");
+
+  if (!prompt) {
+    alert("Please enter an idea first!");
+    return;
+  }
+
+  const user = document.createElement("div");
+  user.className = "message";
+  user.textContent = "You: " + prompt;
+  messages.appendChild(user);
+
+  const answer = document.createElement("div");
+  answer.className = "message";
+
+  const heading = document.createElement("strong");
+  heading.textContent = "✦ STUDIO AI";
+  answer.appendChild(heading);
+
+  const result = document.createElement("p");
+
+  if (mode === "Script Generator") {
+    result.textContent = "Here is a starter Roblox script for: " + prompt;
+
+    const code = document.createElement("pre");
+    code.textContent =
+`-- STUDIO AI
+-- Place this Script in ServerScriptService
+
+local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+    print(player.Name .. " joined the game!")
+end)
+
+-- Requested feature: ${prompt}`;
+
+    answer.appendChild(result);
+    answer.appendChild(code);
+
+    const copy = document.createElement("button");
+    copy.textContent = "Copy Script";
+    copy.onclick = function() {
+      navigator.clipboard.writeText(code.textContent)
+        .then(() => copy.textContent = "Copied!");
+    };
+    answer.appendChild(copy);
+
+  } else if (mode === "Game Creator") {
+    result.textContent =
+      "GAME PLAN\n\nIdea: " + prompt +
+      "\n\n1. Core gameplay\n2. Map design\n3. Player progression\n4. Rewards\n5. User interface\n6. Testing";
+
+    answer.appendChild(result);
+
+  } else if (mode === "Bug Fixer") {
+    result.textContent =
+      "BUG FIXER\n\nPaste your Roblox script and the exact error message so we can investigate: " + prompt;
+
+    answer.appendChild(result);
+
+  } else if (mode === "UI Creator") {
+    result.textContent =
+      "UI CREATOR\n\nLet's design: " + prompt +
+      "\n\nWe can create ScreenGuis, frames, buttons and menus.";
+
+    answer.appendChild(result);
+
+  } else {
+    result.textContent =
+      "Welcome to STUDIO AI!\n\nYou asked: " + prompt +
+      "\n\nChoose one of the development tools to get started.";
+
+    answer.appendChild(result);
+  }
+
+  messages.appendChild(answer);
+  document.getElementById("prompt").value = "";
+}
+</script>
+
+</body>
+</html>
